@@ -1,141 +1,105 @@
-import Image from "next/image";
-import ThemeToggle from "./components/theme-toggle";
-import CopyEmail from "./components/copy-email";
+import SplitHero from "./components/split-hero";
+import ProjectVideo from "./components/project-video";
 
 const projects = [
   {
     name: "Rasid",
-    type: "Personal Finance App",
-    description:
-      "A personal finance platform for tracking balances, income, expenses, budgets, savings goals, alerts, categories, and recent transactions.",
-    stack: ["Next.js", "TypeScript", "Supabase", "Tailwind CSS", "TanStack Query", "Zod", "Zustand", "Recharts"],
-    github: "https://github.com/abdelkhalekligflam/Rasid",
-    image: "/rasid-dashboard.png.jpg",
+    category: "Personal finance app",
     video: "/rasid-demo.mp4",
-    challenge: "Simplifying personal finance tracking.",
-    solution: "One dashboard for transactions, budgets and savings goals.",
+    poster: "/rasid-dashboard.png.jpg",
+    href: "https://github.com/abdelkhalekligflam/Rasid",
   },
   {
     name: "Taskora",
-    type: "Productivity App",
-    description:
-      "A modern productivity application built with Next.js and Supabase, focused on a clean experience, reusable UI, and scalable app structure.",
-    stack: ["Next.js", "React", "TypeScript", "Supabase", "Tailwind CSS", "shadcn/ui", "Radix UI"],
-    github: "https://github.com/abdelkhalekligflam/Taskora",
-    image: null,
+    category: "Productivity app",
     video: "/taskora-demo-optimized.mp4",
-    challenge: "Organizing daily work and long-term goals.",
-    solution: "A responsive productivity interface with reusable components.",
+    poster: undefined,
+    href: "https://github.com/abdelkhalekligflam/Taskora",
   },
   {
     name: "Atelier",
-    type: "Inventory & Repairs SaaS",
-    description: "A business management platform for inventory, repairs, sales and arrivals, including offline-first workflows.",
-    stack: ["Next.js", "TypeScript", "Supabase", "Tailwind CSS"],
-    github: "https://github.com/abdelkhalekligflam/Atelier",
-    live: "https://atelier-delta-five.vercel.app/",
-    image: null,
+    category: "Inventory & repairs SaaS",
     video: "/atelier-demo.mp4",
-    challenge: "Managing workshop stock, repairs and sales.",
-    solution: "A central management workspace with offline workflows.",
-  }
-];
-
-const additionalProjects = [
-  {
-    "name": "DataPath",
-    "type": "Data Analytics Learning",
-    "description": "Self-paced data analyst learning platform with progress tracking and bilingual lessons.",
-    "category": "Education",
-    "live": "https://datapath-ten.vercel.app/",
-    "github": "https://github.com/abdelkhalekligflam/datapath"
+    poster: undefined,
+    href: "https://github.com/abdelkhalekligflam/Atelier",
   },
-  {
-    "name": "ATAR",
-    "type": "World History Timeline",
-    "description": "An educational timeline exploring major events in world history.",
-    "category": "Education",
-    "live": null,
-    "github": "https://github.com/abdelkhalekligflam/ATAR"
-  },
-  {
-    "name": "IGGOULFANE",
-    "type": "Honey Cooperative",
-    "description": "An Arabic-first storefront for a natural honey cooperative in Ouarzazate.",
-    "category": "E-commerce",
-    "live": "https://iggoulfane.vercel.app/",
-    "github": "https://github.com/abdelkhalekligflam/iggoulfane"
-  }
 ];
 
-const skills = [
-  "HTML",
-  "CSS",
-  "JavaScript",
-  "TypeScript",
-  "React",
-  "Next.js",
-  "Tailwind CSS",
-  "Zustand",
-  "Git",
-  "GitHub",
-  "shadcn/ui",
-  "Chakra UI",
-  "Supabase",
-];
+function GithubIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+      <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.24 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 1.28.41.36.78 1.06 0 2.14v3.17c0 .31.21.68.8.56A11.52 11.52 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+    </svg>
+  );
+}
 
-
-const experience = [
-  { date:"Mar — Jun 2026", role:"Front-End Developer Intern", company:"IMFA Solution", detail:"Built front-end experiences for LFAHEM, an AI assistant for Moroccan administrative procedures and tourism, with native Darija support." },
-  { date:"Oct 2025 — Feb 2026", role:"Front-End Developer Intern", company:"Algorium Academy", detail:"Developed responsive interfaces and React components while collaborating on front-end projects and UI best practices." }
-];
-const credentials = ["HTML","CSS","JavaScript","TypeScript","Soft Skills","React","Next.js"];
+function LinkedinIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+      <path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45Z" />
+    </svg>
+  );
+}
 
 export default function Home() {
-  return <main id="top" className="site"><a className="skip-link" href="#work">Skip to projects</a>
-    <header className="site-header">
-      <nav className="nav-shell" aria-label="Main navigation">
-        <a href="#top" className="wordmark"><span className="brand-symbol">a.</span><span>Abdelkhalek <span className="brand-muted">Ligflam</span></span></a>
-        <div className="nav-links"><a href="#work">Work</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#contact">Contact</a></div>
-        <div className="nav-actions"><ThemeToggle/><a className="nav-cta" href="mailto:akhaelk@gmail.com">Let’s talk <span aria-hidden="true">↗</span></a></div>
-      </nav>
-    </header>
-
-    <div className="layout">
-      <section className="hero" aria-labelledby="hero-heading">
-        <div className="hero-copy">
-          <p className="eyebrow"><span className="availability-dot"/> AVAILABLE FOR OPPORTUNITIES <span className="eyebrow-divider">/</span> OUARZAZATE, MOROCCO</p>
-          <h1 id="hero-heading">Building digital<br/><span className="hero-accent">experiences</span><br/>that feel right<span className="hero-period">.</span></h1>
-          <p className="hero-description">I’m Abdelkhalek, a front-end developer crafting thoughtful interfaces and real-world products with React, Next.js and TypeScript.</p>
-          <div className="hero-actions"><a className="button-primary" href="#work">Explore selected work <span>↗</span></a><a className="button-secondary" href="/Abdelkhalek-Ligflam-CV.pdf" download>Download résumé <span>↓</span></a></div>
-          <div className="hero-foot"><span>FRONT-END DEVELOPMENT</span><span>DESIGN-MINDED ENGINEERING</span><span>2026 ©</span></div>
+  return (
+    <>
+      <header className="site-header">
+        <a className="monogram" href="#top" aria-label="Abdelkhalek Ligflam, back to top">
+          AL
+        </a>
+        <nav className="site-nav" aria-label="Main">
+          <a href="#top">about</a>
+          <a href="#work">work</a>
+          <a href="#contact">contact</a>
+        </nav>
+        <div className="header-socials">
+          <a href="https://github.com/abdelkhalekligflam" target="_blank" rel="noreferrer" aria-label="GitHub">
+            <GithubIcon />
+          </a>
+          <a href="https://www.linkedin.com/in/abdelkhalekligflam" target="_blank" rel="noreferrer" aria-label="LinkedIn">
+            <LinkedinIcon />
+          </a>
         </div>
-        <div className="hero-art" aria-hidden="true"><div className="hero-grid"/><div className="orb orb-one"/><div className="orb orb-two"/><div className="art-frame"><div className="art-line"/><div className="art-line short"/><div className="art-card"><span className="art-dot"/><span className="art-code">&lt; build /&gt;</span><span className="art-arrow">↗</span></div></div><span className="art-caption">DESIGN × CODE</span></div>
-      </section>
+      </header>
 
-      <section id="work" className="section work-section">
-        <div className="section-heading"><div><p className="eyebrow">01 / THE WORK</p><h2>Selected <em>projects.</em></h2></div><p className="section-intro">A collection of products I’ve built, from personal finance to productivity and business tools.</p></div>
-        <div className="featured-grid">
-          {projects.map((project,index)=><article className="feature-card" key={project.name}>
-            <div className="feature-media">
-              <div className="browser">
-                <div className="browser-top"><div className="browser-dots"><i/><i/><i/></div><span>{project.name.toLowerCase()} / product preview</span><span className="browser-expand" aria-hidden="true">↗</span></div>
-                {project.video ? <video key={project.video} className="feature-video" autoPlay muted loop playsInline preload="auto" controls poster={project.image ?? undefined} aria-label={project.name+" application demonstration"}><source src={project.video} type="video/mp4"/>Your browser does not support video.</video> : project.image ? <div className="feature-image"><Image src={project.image} fill alt={project.name+" dashboard"} sizes="(max-width: 900px) 100vw, 50vw" className="object-contain"/></div> : null}
-              </div>
-            </div>
-            <div className="feature-content"><div className="feature-meta"><span>0{index+1} / FEATURED PROJECT</span><span>{project.type}</span></div><h3>{project.name}<span className="title-arrow">↗</span></h3><p className="feature-description">{project.description}</p><div className="feature-insight"><div><strong>The challenge</strong><span>{project.challenge}</span></div><div><strong>The solution</strong><span>{project.solution}</span></div></div><div className="tag-list">{project.stack.map(tech=><span key={tech}>{tech}</span>)}</div><div className="feature-links">{"live" in project && project.live && <a href={project.live} target="_blank" rel="noreferrer">Visit website ↗</a>}<a href={project.github} target="_blank" rel="noreferrer">View source code ↗</a></div></div>
-          </article>)}
+      <main>
+        <SplitHero />
+
+        <section className="work" id="work" aria-label="Latest work">
+          <h2 className="work-heading">Latest work</h2>
+          <div className="work-grid">
+            {projects.map((project) => (
+              <article className="work-card" key={project.name}>
+                <div className="work-thumb">
+                  <ProjectVideo src={project.video} poster={project.poster} label={`${project.name} demo video`} />
+                </div>
+                <h3>
+                  <a href={project.href} target="_blank" rel="noreferrer">
+                    {project.name}
+                  </a>
+                </h3>
+                <p>{project.category}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+      </main>
+
+      <footer className="site-footer" id="contact">
+        <nav className="site-nav" aria-label="Footer">
+          <a href="#top">about</a>
+          <a href="#work">work</a>
+          <a href="#contact">contact</a>
+        </nav>
+        <div className="footer-links">
+          <a href="mailto:akhaelk@gmail.com">akhaelk@gmail.com</a>
+          <a href="https://github.com/abdelkhalekligflam" target="_blank" rel="noreferrer">GitHub</a>
+          <a href="https://www.linkedin.com/in/abdelkhalekligflam" target="_blank" rel="noreferrer">LinkedIn</a>
         </div>
-      </section>
-
-      <section className="section more-section" id="all-projects"><div className="section-heading"><div><p className="eyebrow">02 / EXPLORATIONS</p><h2>More <em>things I’ve built.</em></h2></div></div><div className="more-grid">{additionalProjects.map(project=><article className="more-card" key={project.name}><div className="more-top"><span>{project.category}</span><span>↗</span></div><h3>{project.name}</h3><p className="more-type">{project.type}</p><p>{project.description}</p><div className="more-links">{project.live&&<a href={project.live} target="_blank" rel="noreferrer">Live ↗</a>}<a href={project.github} target="_blank" rel="noreferrer">GitHub ↗</a></div></article>)}</div></section>
-
-      <section className="section about-section" id="about"><div className="section-heading"><div><p className="eyebrow">03 / A LITTLE ABOUT ME</p><h2>Curiosity meets <em>craft.</em></h2></div></div><div className="about-grid"><div className="about-statement">I like making complex things feel <span>simple.</span></div><div className="about-body"><p>I'm a front-end developer with a background in Economics and Management. I bring analytical thinking and a product mindset to every interface I build.</p><p>My focus is on responsive, accessible web experiences using React, Next.js, TypeScript and thoughtful design systems.</p><a href="mailto:akhaelk@gmail.com" className="inline-link">More about working together ↗</a></div></div><div className="skills-wrap" id="skills"><p className="eyebrow">TOOLS & TECHNOLOGIES</p><div className="skill-list">{skills.map(skill=><span key={skill}>{skill}</span>)}</div></div></section>
-
-      <section className="section journey-section" id="experience"><div className="section-heading"><div><p className="eyebrow">04 / THE JOURNEY</p><h2>Experience & <em>learning.</em></h2></div></div><div className="timeline">{experience.map(item=><article className="timeline-row" key={item.company}><span className="timeline-date">{item.date}</span><div><h3>{item.role}</h3><p className="timeline-company">{item.company}</p><p>{item.detail}</p></div><span className="timeline-icon">↗</span></article>)}</div><div className="education-grid"><div><p className="eyebrow">EDUCATION</p><h3>Frontend Web Development Bootcamp</h3><p>JobInTech · Ouarzazate · 2025</p></div><div><p className="eyebrow">EDUCATION</p><h3>Bachelor’s Degree in Economics & Management</h3><p>Ibn Zohr University · FSJES Agadir</p></div></div><div className="certifications"><p className="eyebrow">CERTIFICATIONS</p><div>{credentials.map(item=><span key={item}>{item} ↗</span>)}</div></div></section>
-
-      <section className="contact-section" id="contact"><p className="eyebrow">05 / GET IN TOUCH</p><h2>Have something<br/><em>in mind?</em></h2><p>I'm open to front-end opportunities, collaborations and ambitious projects. Let's make something great together.</p><div className="contact-actions"><a className="button-primary" href="mailto:akhaelk@gmail.com">Start a conversation ↗</a><CopyEmail/></div><div className="contact-socials"><a href="https://github.com/abdelkhalekligflam" target="_blank" rel="noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/abdelkhalek-ligflam" target="_blank" rel="noreferrer">LinkedIn ↗</a><a href="/Abdelkhalek-Ligflam-CV.pdf" download>Résumé ↓</a></div></section>
-      <footer className="site-footer"><span>© 2026 Abdelkhalek Ligflam</span><span>Made with intention, built with Next.js.</span><a href="#top">Back to top ↑</a></footer>
-    </div>
-  </main>;
+        <p className="copyright">© {new Date().getFullYear()} Abdelkhalek Ligflam</p>
+        <a className="back-to-top" href="#top" aria-label="Back to top">↑</a>
+      </footer>
+    </>
+  );
 }
