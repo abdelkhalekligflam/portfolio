@@ -106,7 +106,7 @@ button {
   border: 0;
   cursor: pointer;
   text-align: left;
-  padding: clamp(24px, 5vw, 72px);
+  padding: clamp(24px, 4vw, 56px);
   display: flex;
   flex-direction: column;
   gap: 18px;
@@ -123,7 +123,7 @@ button {
 }
 
 .hero-word {
-  font-size: clamp(44px, 7.2vw, 108px);
+  font-size: clamp(38px, 4.7vw, 92px);
   line-height: 0.98;
   font-weight: 800;
   letter-spacing: -0.055em;
@@ -144,7 +144,7 @@ button {
   left: 50%;
   bottom: 0;
   transform: translateX(-50%);
-  height: min(92%, 860px);
+  height: min(88%, 800px);
   aspect-ratio: 4 / 5;
   pointer-events: none;
 }
@@ -276,7 +276,7 @@ button {
   }
 
   .hero-word {
-    font-size: clamp(26px, 8.4vw, 44px);
+    font-size: clamp(24px, 7vw, 40px);
     white-space: normal;
     overflow-wrap: anywhere;
   }
